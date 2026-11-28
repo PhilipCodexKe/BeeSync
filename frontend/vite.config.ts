@@ -1,0 +1,29 @@
+import path from "path";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  server: {
+    port: 5173,
+    strictPort: true,
+    host: "0.0.0.0",
+    hmr: {
+      protocol: "ws",
+      port: 5173,
+    },
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:8000",
+        changeOrigin: false, // Preserves <tenant>.localhost Host header for multi-tenant RLS!
+        secure: false,
+      },
+    },
+  },
+});

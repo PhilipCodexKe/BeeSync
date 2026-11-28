@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f4f6f9;
+  --bg-card: #ffffff;
+  --bg-elev: #f8fafc;
+  --bg-navbar: #0b1220;
+  --bg-sidebar: #1f2937;
+  --text-primary: #1f2937;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --accent: #007bff;
+  font-family: "Nunito", system-ui, -apple-system, sans-serif;
+}
+
+html[data-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-card: #111827;
+  --bg-elev: #1e293b;
+  --bg-navbar: #060a14;
+  --bg-sidebar: #0f172a;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #1e293b;
+  --accent: #3b82f6;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.surface-input {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Leaflet GIS Map Theme Overrides */
+.leaflet-container {
+  font-family: inherit;
+  background-color: #0b1120;
+  z-index: 1;
+}
+
+/* Zero-API-key dark basemap styling on OSM tiles only (keeps markers & satellite natural!) */
+.beesync-map-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%);
+}
+
+html[data-theme="dark"] .leaflet-popup-content-wrapper,
+html[data-theme="dark"] .leaflet-popup-tip {
+  background-color: #111827;
+  color: #f1f5f9;
+  border: 1px solid #1e293b;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+}
